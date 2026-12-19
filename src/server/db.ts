@@ -25,6 +25,13 @@ export function getDb(): DatabaseSync {
   return dbInstance;
 }
 
+export function closeDb(): void {
+  if (dbInstance) {
+    dbInstance.close();
+    dbInstance = null;
+  }
+}
+
 export function migrate(db: DatabaseSync): void {
   db.exec(`
     CREATE TABLE IF NOT EXISTS users (
