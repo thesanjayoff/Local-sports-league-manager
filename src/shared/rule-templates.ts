@@ -590,8 +590,10 @@ export function validateRuleSet(rules: RuleSet): { valid: boolean; errors: strin
   if (!rules.sourceNote.trim()) errors.push("Source note (rulebook or competition regulation) is required.");
   if (rules.structure.periods < 1) errors.push("Periods must be at least 1.");
   if (rules.structure.periodDurationMinutes < 1) errors.push("Period duration must be at least 1 minute.");
-  if (rules.points.win < rules.points.draw) errors.push("Win points cannot be less than draw points.");
-  if (rules.points.draw < rules.points.loss) errors.push("Draw points cannot be less than loss points.");
+  if (rules.points.win < rules.points.loss) errors.push("Win points cannot be less than loss points.");
+  if (rules.points.draw > 0 && rules.points.draw < rules.points.loss) {
+    errors.push("Draw points cannot be less than loss points when draws are enabled.");
+  }
   if (rules.roster.onField < 1) errors.push("On-field players must be at least 1.");
   if (rules.roster.minToStart > rules.roster.onField) errors.push("minToStart cannot exceed onField.");
   if (rules.roster.minSquad > rules.roster.maxSquad) errors.push("minSquad cannot exceed maxSquad.");
